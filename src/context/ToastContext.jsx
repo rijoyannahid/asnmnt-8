@@ -1,5 +1,5 @@
-﻿import { createContext, useContext, useState, useCallback } from "react";
-import { CheckCircle2, Info, X } from "lucide-react";
+import { createContext, useContext, useState, useCallback } from "react";
+import { Info, X } from "lucide-react";
 
 const ToastContext = createContext();
 
@@ -33,7 +33,19 @@ export const ToastProvider = ({ children }) => {
           >
             <div className="flex items-center gap-2.5">
               {toast.type === "success" ? (
-                <CheckCircle2 className="w-5 h-5 text-[#00D390] shrink-0" />
+                <svg
+                  className="w-5 h-5 text-[#00D390] shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
               ) : (
                 <Info className="w-5 h-5 text-[#632EE3] shrink-0" />
               )}
